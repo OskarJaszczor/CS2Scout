@@ -1,0 +1,35 @@
+export default function SearchBar(props) {
+  return (
+    <form
+      className="flex-1 max-w-2xl flex items-center gap-2"
+      onSubmit={(e) => {
+        e.preventDefault();
+        props.onSearch();
+      }}
+    >
+      <h1 className="text-4xl font-bold tracking-tight mb-0 shrink-0 flex items-baseline group cursor-pointer">
+        CS2
+        <span className="text-blue-500 group-hover:text-red-500 transition-colors">
+          SCOUT
+        </span>
+        .GG
+      </h1>
+      <input
+        className="w-full bg-zinc-950 border border-zinc-700 focus:border-amber-500 focus:outline-none 
+        rounded-lg px-4 py-2 text-zinc-100 placeholder-zinc-500 text-sm transition"
+        type="text"
+        placeholder="Wpisz nick gracza Faceit"
+        value={props.nickname}
+        onChange={(e) => {
+          props.onNicknameChange(e.target.value);
+        }}
+      ></input>
+      <button
+        className="bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold px-5 py-2 rounded-lg text-sm 
+      transition cursor-pointer shrink-0"
+      >
+        Szukaj
+      </button>
+    </form>
+  );
+}
