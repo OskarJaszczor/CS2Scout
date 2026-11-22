@@ -21,9 +21,20 @@ builder.Services.AddHttpClient<IFaceitService, FaceitService>(client =>
 
 builder.Services.AddScoped<IPlayerRoleService, PlayerRoleService>(); 
 
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowReact", policy =>
+    {
+        policy.WithOrigins("http://localhost:5173")
+              .AllowAnyHeader()
+              .AllowAnyMethod();
+    });
+});
+
 
 var app = builder.Build();
 
+app.UseCors("AllowReact");
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
