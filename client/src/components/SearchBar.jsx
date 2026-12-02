@@ -16,19 +16,21 @@ export default function SearchBar(props) {
       </h1>
       <input
         className="w-full bg-zinc-950 border border-zinc-700 focus:border-amber-500 focus:outline-none 
-        rounded-lg px-4 py-2 text-zinc-100 placeholder-zinc-500 text-sm transition"
+        rounded-lg px-4 py-2 text-zinc-100 placeholder-zinc-500 text-sm transition disabled:opacity-50"
         type="text"
         placeholder="Wpisz nick gracza Faceit"
+        disabled={props.isLoading}
         value={props.nickname}
         onChange={(e) => {
           props.onNicknameChange(e.target.value);
         }}
-      ></input>
+      />
       <button
-        className="bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold px-5 py-2 rounded-lg text-sm 
-      transition cursor-pointer shrink-0"
+        disabled={props.isLoading}
+        className="bg-amber-500 hover:bg-amber-400 disabled:bg-amber-500/50 text-zinc-950 font-bold px-5 py-2 rounded-lg text-sm 
+        transition cursor-pointer disabled:cursor-not-allowed shrink-0"
       >
-        Szukaj
+        {props.isLoading ? "Szukam..." : "Szukaj"}
       </button>
     </form>
   );

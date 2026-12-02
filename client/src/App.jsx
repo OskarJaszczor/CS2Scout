@@ -6,21 +6,22 @@ import SearchBar from "./components/SearchBar";
 
 export default function App() {
   const [nickname, setNickname] = useState("");
-  const [cleanNick, setCleanNick] = useState("");
   const [playerData, setPlayerData] = useState(null);
   const [error, setError] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
 
   async function buttonHandler() {
-    const cleanNick = nickname.trim();
-    console.log("nick " + nickname);
-    if (!{ cleanNick }) return;
+    const cleanNick = nickname.trim().toLowerCase();
+    console.log(cleanNick);
+    if (!cleanNick) return;
 
     setError("");
     setPlayerData(null);
+    setIsLoading(true);
 
     try {
       const response = await fetch(
-        `https://localhost:7007/api/player/${encodeURIComponent(nickname)}`,
+        `https://localhost:7007/api/player/${encodeURIComponent(cleanNick)}`,
       );
 
       if (!response.ok) {
@@ -34,6 +35,8 @@ export default function App() {
       setPlayerData(data);
     } catch (err) {
       setError(err.message || "Nie udalo sie polaczyc z API");
+    } finally {
+      setIsLoading(false);
     }
   }
 
@@ -44,8 +47,15 @@ export default function App() {
           nickname={nickname}
           onNicknameChange={setNickname}
           onSearch={buttonHandler}
+          isLoading={isLoading}
         ></SearchBar>
       </header>
+
+      {isLoading && (
+        <p className="mt-8 text-sm text-zinc-400 animate-pulse">
+          Pobieranie danych gracza z Faceit...
+        </p>
+      )}
 
       {error && <p>{error}</p>}
 
