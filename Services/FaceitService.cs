@@ -6,26 +6,34 @@ namespace CS2Scout.Api.Services
     public class FaceitService : IFaceitService
     {
         private readonly HttpClient _httpClient;
+        private readonly ILogger<FaceitService> _logger;
 
-        public FaceitService(HttpClient httpClient)
+        public FaceitService(HttpClient httpClient, ILogger<FaceitService> logger)
         {
             this._httpClient = httpClient;
+            _logger = logger;
         }
 
         public async Task<PlayerDTO?> GetPlayerAsync(string nickname)
         {
-            var response = await _httpClient.GetAsync($"players?nickname={nickname}");
+            var encodedNick = Uri.EscapeDataString(nickname);
+            var response = await _httpClient.GetAsync($"players?nickname={encodedNick}");
 
             if (!response.IsSuccessStatusCode)
+            {
+                _logger.LogInformation("Nie udało się pobrać gracza {Nickname}. Status: {StatusCode}", nickname, response.StatusCode);
                 return null;
+            }
 
             var rawJson = await response.Content.ReadAsStringAsync();
             var faceitPlayer = JsonSerializer.Deserialize<FaceitServerResponse>(rawJson);
 
-            if (faceitPlayer == null)
+            if (faceitPlayer?.Games?.Cs2 == null)
+            {
+                _logger.LogInformation("Gracz {Nickname} nie posiada profilu CS2 na Faceit.", nickname);
                 return null;
+            }
 
-            //Console.WriteLine(rawJson);
 
             PlayerDTO playerDTO = new PlayerDTO
             (
@@ -46,27 +54,30 @@ namespace CS2Scout.Api.Services
 
             if (!response.IsSuccessStatusCode)
             {
-                Console.WriteLine("chjuj");
+                _logger.LogWarning("Brak statystyk CS2 dla playerId {PlayerId}. Status: {StatusCode}", playerId, response.StatusCode);
                 return null;
             }
 
             var rawJson = await response.Content.ReadAsStringAsync();
-            //Console.WriteLine( rawJson );
             var faceitPlayerStats = JsonSerializer.Deserialize<PlayerStatsResponse>(rawJson);
 
+            if (faceitPlayerStats?.lifeTime == null)
+                return null;
+
+            var lt = faceitPlayerStats.lifeTime;
 
             PlayerStatsDTO playerStatsDTO = new PlayerStatsDTO
             (
-                faceitPlayerStats.lifeTime.Matches,
-                faceitPlayerStats.lifeTime.WinRatePercentage,
-                faceitPlayerStats.lifeTime.AverageKdRatio,
-                faceitPlayerStats.lifeTime.Adr,
-                faceitPlayerStats.lifeTime.AverageHeadshotsPercentage,
-                faceitPlayerStats.lifeTime.SniperKillRate,
-                faceitPlayerStats.lifeTime.EntryRate,
-                faceitPlayerStats.lifeTime.WinRate1v1,
-                faceitPlayerStats.lifeTime.UtilityDamagePerRound
-
+                lt.Matches,
+                lt.WinRatePercentage,
+                lt.AverageKdRatio,
+                lt.Adr,
+                lt.AverageHeadshotsPercentage,
+                lt.SniperKillRate,
+                lt.EntryRate,
+                lt.WinRate1v1,
+                lt.UtilityDamagePerRound
+                
             );
 
             return playerStatsDTO;

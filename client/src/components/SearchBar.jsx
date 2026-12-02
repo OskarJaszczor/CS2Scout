@@ -9,7 +9,7 @@ export default function SearchBar(props) {
     >
       <h1 className="text-4xl font-bold tracking-tight mb-0 shrink-0 flex items-baseline group cursor-pointer">
         CS2
-        <span className="text-blue-500 group-hover:text-red-500 transition-colors">
+        <span className="text-blue-500 group-hover:text-orange-500 transition-colors">
           SCOUT
         </span>
         .GG

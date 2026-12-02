@@ -19,13 +19,16 @@ builder.Services.AddHttpClient<IFaceitService, FaceitService>(client =>
     client.DefaultRequestHeaders.Add("Accept", "application/json");
 });
 
-builder.Services.AddScoped<IPlayerRoleService, PlayerRoleService>(); 
+builder.Services.AddScoped<IPlayerRoleService, PlayerRoleService>();
+
+
+var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? ["http://localhost:5173"];
 
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowReact", policy =>
     {
-        policy.WithOrigins("http://localhost:5173")
+        policy.WithOrigins(allowedOrigins)
               .AllowAnyHeader()
               .AllowAnyMethod();
     });
