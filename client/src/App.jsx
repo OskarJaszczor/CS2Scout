@@ -11,7 +11,7 @@ export default function App() {
   const [isLoading, setIsLoading] = useState(false);
 
   async function buttonHandler() {
-    const cleanNick = nickname.trim().toLowerCase();
+    const cleanNick = nickname.trim();
     console.log(cleanNick);
     if (!cleanNick) return;
 

@@ -21,6 +21,7 @@ builder.Services.AddHttpClient<IFaceitService, FaceitService>(client =>
 
 builder.Services.AddScoped<IPlayerRoleService, PlayerRoleService>();
 
+builder.Services.AddMemoryCache();
 
 var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? ["http://localhost:5173"];
 

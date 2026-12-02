@@ -68,7 +68,7 @@ namespace CS2Scout.Api.Services
 
             PlayerStatsDTO playerStatsDTO = new PlayerStatsDTO
             (
-                lt.Matches,
+lt.Matches,
                 lt.WinRatePercentage,
                 lt.AverageKdRatio,
                 lt.Adr,
@@ -76,8 +76,11 @@ namespace CS2Scout.Api.Services
                 lt.SniperKillRate,
                 lt.EntryRate,
                 lt.WinRate1v1,
-                lt.UtilityDamagePerRound
-                
+                lt.UtilityDamagePerRound,
+                lt.CurrentWinStreak,
+                lt.LongestWinStreak,
+                lt.RecentResults
+
             );
 
             return playerStatsDTO;
