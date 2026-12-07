@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="../CS2Scout.Tests/CS2Scout.Tests.csproj" Id="f570740e-eab3-498e-b562-3e44e41fb4ed" />
   <Project Path="CS2Scout.Api.csproj" />
 </Solution>
