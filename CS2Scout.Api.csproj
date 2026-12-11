@@ -10,5 +10,11 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.6" />
   </ItemGroup>
-
+  
+  <ItemGroup>
+    <Compile Remove="CS2Scout.Tests/**" />
+    <Content Remove="CS2Scout.Tests/**" />
+    <EmbeddedResource Remove="CS2Scout.Tests/**" />
+    <None Remove="CS2Scout.Tests/**" />
+  </ItemGroup>
 </Project>
