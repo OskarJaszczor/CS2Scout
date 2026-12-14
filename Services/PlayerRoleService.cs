@@ -7,7 +7,6 @@ namespace CS2Scout.Api.Services
     {
         public PlayerRoleDTO CalculatePlayerRole(PlayerStatsDTO? playerStatsDTO)
         {
-
             if (playerStatsDTO == null)
             {
                 return new PlayerRoleDTO("Unknown", 0);
@@ -20,10 +19,10 @@ namespace CS2Scout.Api.Services
 
             var candidates = new[]
             {
-                new { Role = "AWPer", Score = sniper * 140.0 },          
-                new { Role = "Entry Fragger", Score = entry * 110.0 },   
-                new { Role = "Clutcher", Score = clutch1v1 * 65.0 },     
-                new { Role = "Utility Support", Score = utility * 5.5 }  
+                new { Role = "AWPer",           Score = Normalize(sniper,    min: 0.05, max: 0.25) },
+                new { Role = "Entry Fragger",   Score = Normalize(entry,     min: 0.08, max: 0.24) },
+                new { Role = "Clutcher",        Score = Normalize(clutch1v1, min: 0.20, max: 0.55) },
+                new { Role = "Utility Support", Score = Normalize(utility,   min: 2.00, max: 7.50) }
             };
 
             var best = candidates.OrderByDescending(c => c.Score).First();
@@ -35,6 +34,13 @@ namespace CS2Scout.Api.Services
 
             int scoreValue = (int)Math.Clamp(Math.Round(best.Score), 1, 100);
             return new PlayerRoleDTO(best.Role, scoreValue);
+        }
+
+        private static double Normalize(double value, double min, double max)
+        {
+            if (value <= min) return 0;
+            if (value >= max) return 100;
+            return ((value - min) / (max - min)) * 100.0;
         }
 
         private static double Parse(string? value)
