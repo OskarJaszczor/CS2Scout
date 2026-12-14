@@ -5,6 +5,7 @@ import PlayerCard from "./components/PlayerCard";
 import SearchBar from "./components/SearchBar";
 
 export default function App() {
+  const API_URL = import.meta.env.VITE_API_URL || "http://localhost:7007";
   const [nickname, setNickname] = useState("");
   const [playerData, setPlayerData] = useState(null);
   const [error, setError] = useState("");
@@ -21,7 +22,7 @@ export default function App() {
 
     try {
       const response = await fetch(
-        `https://localhost:7007/api/player/${encodeURIComponent(cleanNick)}`,
+        `${API_URL}/api/player/${encodeURIComponent(cleanNick)}`,
       );
 
       if (!response.ok) {
