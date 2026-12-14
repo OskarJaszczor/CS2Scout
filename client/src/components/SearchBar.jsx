@@ -12,7 +12,7 @@ export default function SearchBar(props) {
         <span className="text-blue-500 group-hover:text-orange-500 transition-colors">
           SCOUT
         </span>
-        .GG
+        GG
       </h1>
       <input
         className="w-full bg-zinc-950 border border-zinc-700 focus:border-amber-500 focus:outline-none 
