@@ -5,7 +5,7 @@ import PlayerCard from "./components/PlayerCard";
 import SearchBar from "./components/SearchBar";
 
 export default function App() {
-  const API_URL = import.meta.env.VITE_API_URL || "http://localhost:7007";
+  const API_URL = import.meta.env.VITE_API_URL || "https://localhost:7007";
   const [nickname, setNickname] = useState("");
   const [playerData, setPlayerData] = useState(null);
   const [error, setError] = useState("");
