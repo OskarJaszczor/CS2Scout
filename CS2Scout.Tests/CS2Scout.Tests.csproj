@@ -15,6 +15,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\CS2Scout.Api.csproj" />
     <ProjectReference Include="..\CS2Scout\CS2Scout.Api.csproj" />
   </ItemGroup>
 
