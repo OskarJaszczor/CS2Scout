@@ -4,8 +4,7 @@ namespace CS2Scout.Api.Services
 {
     public interface IFaceitService
     {
-        Task<PlayerDTO> GetPlayerAsync(string nickname);
-        Task<PlayerStatsDTO> GetPlayerStatsAsync(string playerId);
+        Task<PlayerDTO?> GetPlayerAsync(string nickname);
+        Task<PlayerStatsDTO?> GetPlayerStatsAsync(string playerId);
     }
-    
 }

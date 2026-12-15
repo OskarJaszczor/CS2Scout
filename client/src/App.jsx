@@ -13,7 +13,7 @@ export default function App() {
 
   async function buttonHandler() {
     const cleanNick = nickname.trim();
-    console.log(cleanNick);
+
     if (!cleanNick) return;
 
     setError("");
@@ -58,7 +58,11 @@ export default function App() {
         </p>
       )}
 
-      {error && <p>{error}</p>}
+      {error && (
+        <p className="mt-8 bg-red-950/60 border border-red-800 text-red-300 px-4 py-3 rounded-lg text-sm">
+          {error}
+        </p>
+      )}
 
       {playerData && <PlayerCard playerData={playerData} />}
     </main>

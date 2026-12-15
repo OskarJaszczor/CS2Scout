@@ -51,7 +51,7 @@ namespace CS2Scout.Api.Services
                 {
                     Role = "Entry Fragger",
                     ZScore = entry >= 0.215
-                        ? 0.5 * zEntry + 0.25 * zAdr
+                        ? 0.75 * zEntry + 0.25 * zAdr
                         : double.NegativeInfinity
                 },
                 new

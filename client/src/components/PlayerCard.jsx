@@ -131,7 +131,7 @@ export default function PlayerCard(props) {
               Entry Rate
             </span>
             <span className="text-3xl font-extrabold text-zinc-100 mt-2">
-              {Math.round(Number(stats.entryRate) * 100)}%
+              {Math.round(Number(stats.entryRate) * 100).toFixed(1)}%
             </span>
           </div>
 
@@ -140,7 +140,7 @@ export default function PlayerCard(props) {
               1v1 Win Rate
             </span>
             <span className="text-3xl font-extrabold text-zinc-100 mt-2">
-              {stats.winRate1v1}%
+              {Math.round(Number(stats.winRate1v1) * 100).toFixed(1)}%
             </span>
           </div>
 

@@ -43,7 +43,7 @@ namespace CS2Scout.Api.Controllers
                 return NotFound("Nie znaleziono gracza!");
             }
 
-            var playerStats = await _faceitService.GetPlayerStatsAsync(player.playerId);
+            var playerStats = await _faceitService.GetPlayerStatsAsync(player.PlayerId);
             var role = _playerRoleService.CalculatePlayerRole(playerStats);
 
             var response = new

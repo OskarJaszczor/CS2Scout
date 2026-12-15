@@ -18,8 +18,8 @@ namespace CS2Scout.Tests
             var result = _sut.CalculatePlayerRole(null);
             
             Assert.NotNull(result);
-            Assert.Equal("Unknown", result.role);
-            Assert.Equal(0, result.attribute);
+            Assert.Equal("Unknown", result.Role);
+            Assert.Equal(0, result.Attribute);
         }
 
         [Fact]
@@ -28,8 +28,8 @@ namespace CS2Scout.Tests
             var player = CreateStats("0", "0", "0", "0", "0", "0", "0");
             var result = _sut.CalculatePlayerRole(player);
 
-            Assert.Equal("All-Rounder", result.role);
-            Assert.Equal(50, result.attribute);
+            Assert.Equal("All-Rounder", result.Role);
+            Assert.Equal(50, result.Attribute);
         }
 
         [Theory]
@@ -55,8 +55,8 @@ namespace CS2Scout.Tests
 
             var result = _sut.CalculatePlayerRole(player);
 
-            Assert.Equal(expectedRole, result.role);
-            Assert.InRange(result.attribute, minExpectedScore, maxExpectedScore);
+            Assert.Equal(expectedRole, result.Role);
+            Assert.InRange(result.Attribute, minExpectedScore, maxExpectedScore);
         }
 
         [Fact]
@@ -65,8 +65,8 @@ namespace CS2Scout.Tests
             var player = CreateStats("1.5", "95", "40", "1.1", "0.20", "0.38", "4.0");
             var result = _sut.CalculatePlayerRole(player);
 
-            Assert.Equal("AWPer", result.role);
-            Assert.Equal(100, result.attribute);
+            Assert.Equal("AWPer", result.Role);
+            Assert.Equal(100, result.Attribute);
         }
 
         [Fact]
@@ -75,8 +75,8 @@ namespace CS2Scout.Tests
             var wrongPlayer = CreateStats("abc", "", "N/A", "", "N/A", "abc", null!);
             var result = _sut.CalculatePlayerRole(wrongPlayer);
 
-            Assert.Equal("All-Rounder", result.role);
-            Assert.Equal(50, result.attribute);
+            Assert.Equal("All-Rounder", result.Role);
+            Assert.Equal(50, result.Attribute);
         }
 
         private static PlayerStatsDTO CreateStats(

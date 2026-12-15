@@ -37,9 +37,9 @@ namespace CS2Scout.Api.Services
 
             PlayerDTO playerDTO = new PlayerDTO
             (
-                 faceitPlayer.Nickname,
-                 faceitPlayer.PlayerId,
-                 faceitPlayer.Country,
+                 faceitPlayer.Nickname ?? nickname,
+                 faceitPlayer.PlayerId ?? string.Empty,
+                 faceitPlayer.Country ?? string.Empty,
                  faceitPlayer.Games.Cs2.FaceitElo,
                  faceitPlayer.Games.Cs2.SkillLevel
             );
@@ -48,7 +48,7 @@ namespace CS2Scout.Api.Services
             return playerDTO;
         }
 
-        public async Task<PlayerStatsDTO> GetPlayerStatsAsync(string playerId)
+        public async Task<PlayerStatsDTO?> GetPlayerStatsAsync(string playerId)
         {
             var response = await _httpClient.GetAsync($"players/{playerId}/stats/cs2");
 
@@ -61,10 +61,10 @@ namespace CS2Scout.Api.Services
             var rawJson = await response.Content.ReadAsStringAsync();
             var faceitPlayerStats = JsonSerializer.Deserialize<PlayerStatsResponse>(rawJson);
 
-            if (faceitPlayerStats?.lifeTime == null)
+            if (faceitPlayerStats?.LifeTimeStats == null)
                 return null;
 
-            var lt = faceitPlayerStats.lifeTime;
+            var lt = faceitPlayerStats.LifeTimeStats;
 
             PlayerStatsDTO playerStatsDTO = new PlayerStatsDTO
             (

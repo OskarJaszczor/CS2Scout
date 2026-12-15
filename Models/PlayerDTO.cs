@@ -2,20 +2,19 @@
 {
     public class PlayerDTO
     {
-        public string nickName { get; set; } = string.Empty;
-        public string playerId { get; set; } = string.Empty;
-        public string country{ get; set; } = string.Empty;
-        public int elo { get; set;  }
-        public int level { get; set;  }
+        public string Nickname { get; set; } = string.Empty;
+        public string PlayerId { get; set; } = string.Empty;
+        public string Country { get; set; } = string.Empty;
+        public int Elo { get; set; }
+        public int Level { get; set; }
 
-
-        public PlayerDTO(string nickName, string playerId, string country, int elo, int level)
+        public PlayerDTO(string nickname, string playerId, string country, int elo, int level)
         {
-            this.nickName = nickName;
-            this.playerId= playerId;
-            this.country = country;
-            this.elo = elo;
-            this.level = level;
+            Nickname = nickname;
+            PlayerId = playerId;
+            Country = country;
+            Elo = elo;
+            Level = level;
         }
     }
 }

@@ -5,12 +5,13 @@ namespace CS2Scout.Api.Models
     public class PlayerStatsResponse
     {
         [JsonPropertyName("player_id")]
-        public string playerId {  get; set; }
+        public string PlayerId { get; set; } = string.Empty;
+
         [JsonPropertyName("game_id")]
-        public string gameId { get; set; }
+        public string GameId { get; set; } = string.Empty;
 
         [JsonPropertyName("lifetime")]
-        public LifeTime lifeTime { get; set; }
+        public LifeTime LifeTimeStats { get; set; } = new();
 
         public class LifeTime
         {
