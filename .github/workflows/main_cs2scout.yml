@@ -25,6 +25,9 @@ jobs:
 
       - name: Build with dotnet
         run: dotnet build CS2Scout.Api.csproj --configuration Release
+     
+      - name: Run unit tests
+        run: dotnet test CS2Scout.Tests/CS2Scout.Tests.csproj --configuration Release
 
       - name: dotnet publish
         run: dotnet publish CS2Scout.Api.csproj -c Release -o ${{env.DOTNET_ROOT}}/myapp
