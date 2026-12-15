@@ -131,7 +131,7 @@ export default function PlayerCard(props) {
               Entry Rate
             </span>
             <span className="text-3xl font-extrabold text-zinc-100 mt-2">
-              {stats.entryRate}%
+              {Math.round(Number(stats.entryRate) * 100)}%
             </span>
           </div>
 

@@ -80,13 +80,13 @@ namespace CS2Scout.Tests
         }
 
         private static PlayerStatsDTO CreateStats(
-                    string kd,
-                    string adr,
-                    string hs,
-                    string sniper,
-                    string entry,
-                    string clutch1v1,
-                    string utility)
+             string kd,
+            string adr,
+            string hs,
+            string sniper,
+            string entry,
+            string clutch1v1,
+            string utility)
         {
             return new PlayerStatsDTO("0", "0", kd, adr, hs, sniper, entry, clutch1v1, utility, "0", "0", []);
         }
