@@ -6,5 +6,6 @@ namespace CS2Scout.Api.Services
     {
         Task<PlayerDTO?> GetPlayerAsync(string nickname);
         Task<PlayerStatsDTO?> GetPlayerStatsAsync(string playerId);
+
     }
 }
