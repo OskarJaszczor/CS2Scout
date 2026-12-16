@@ -37,20 +37,27 @@ namespace CS2Scout.Api.Controllers
             
             var player = await _faceitService.GetPlayerAsync(nickname);
 
-            
+
             if (player == null)
             {
-                return NotFound("Nie znaleziono gracza!");
+                return NotFound("Player not found.");
             }
 
-            var playerStats = await _faceitService.GetPlayerStatsAsync(player.PlayerId);
+            var statsTask = _faceitService.GetPlayerStatsAsync(player.PlayerId);
+            var recentMatchesTask = _faceitService.GetRecentMatchesAsync(player.PlayerId, 10);
+
+            await Task.WhenAll(statsTask, recentMatchesTask);
+
+            var playerStats = await statsTask;
+            var recentMatches = await recentMatchesTask;
             var role = _playerRoleService.CalculatePlayerRole(playerStats);
 
             var response = new
             {
                 Player = player,
                 Stats = playerStats,
-                Role = role
+                Role = role,
+                RecentMatches = recentMatches
             };
 
             _cache.Set(cacheKey, response, TimeSpan.FromMinutes(10));

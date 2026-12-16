@@ -37,11 +37,12 @@ namespace CS2Scout.Api.Services
 
             PlayerDTO playerDTO = new PlayerDTO
             (
-                 faceitPlayer.Nickname ?? nickname,
-                 faceitPlayer.PlayerId ?? string.Empty,
-                 faceitPlayer.Country ?? string.Empty,
-                 faceitPlayer.Games.Cs2.FaceitElo,
-                 faceitPlayer.Games.Cs2.SkillLevel
+                faceitPlayer.Nickname ?? nickname,
+                faceitPlayer.PlayerId ?? string.Empty,
+                faceitPlayer.Avatar ?? string.Empty,
+                faceitPlayer.Country ?? string.Empty,
+                faceitPlayer.Games.Cs2.FaceitElo,
+                faceitPlayer.Games.Cs2.SkillLevel
             );
 
 
@@ -84,6 +85,42 @@ namespace CS2Scout.Api.Services
             );
 
             return playerStatsDTO;
+        }
+
+        public async Task<List<RecentMatchDTO>> GetRecentMatchesAsync(string playerId, int limit = 10)
+        {
+            var response = await _httpClient.GetAsync($"players/{playerId}/games/cs2/stats?limit={limit}");
+
+            if (!response.IsSuccessStatusCode)
+            {
+                _logger.LogWarning("Brak historii meczów CS2 dla playerId {PlayerId}. Status: {StatusCode}", playerId, response.StatusCode);
+                return [];
+            }
+
+            var rawJson = await response.Content.ReadAsStringAsync();
+            var matchesResponse = JsonSerializer.Deserialize<RecentMatchesResponse>(rawJson);
+
+            if (matchesResponse?.Items == null || matchesResponse.Items.Count == 0)
+                return [];
+
+            return matchesResponse.Items
+                .Where(item => item.Stats != null)
+                .Select(item =>
+                {
+                    var s = item.Stats!;
+                    return new RecentMatchDTO(
+                        s.MatchId ?? string.Empty,
+                        s.Map ?? "Unknown",
+                        s.Score ?? string.Empty,
+                        s.Result == "1",
+                        s.Kills ?? "0",
+                        s.Deaths ?? "0",
+                        s.Assists ?? "0",
+                        s.KdRatio ?? "0",
+                        s.Adr
+                    );
+                })
+                .ToList();
         }
 
 

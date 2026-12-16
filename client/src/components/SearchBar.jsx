@@ -20,7 +20,7 @@ export default function SearchBar(props) {
           className="flex-1 min-w-0 bg-zinc-950 border border-zinc-700 focus:border-amber-500 focus:outline-none 
           rounded-lg px-4 py-2 text-zinc-100 placeholder-zinc-500 text-base sm:text-sm transition disabled:opacity-50"
           type="text"
-          placeholder="Wpisz nick gracza Faceit"
+          placeholder="Enter FACEIT nickname"
           disabled={props.isLoading}
           value={props.nickname}
           onChange={(e) => {
@@ -32,7 +32,7 @@ export default function SearchBar(props) {
           className="bg-amber-500 hover:bg-amber-400 disabled:bg-amber-500/50 text-zinc-950 font-bold px-5 py-2 rounded-lg text-base sm:text-sm 
           transition cursor-pointer disabled:cursor-not-allowed shrink-0"
         >
-          {props.isLoading ? "Szukam..." : "Szukaj"}
+          {props.isLoading ? "Searching..." : "Search"}
         </button>
       </div>
     </form>

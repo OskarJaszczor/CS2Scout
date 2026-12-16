@@ -1,6 +1,5 @@
 import { useState } from "react";
 import "./App.css";
-import "./components/PlayerCard";
 import PlayerCard from "./components/PlayerCard";
 import SearchBar from "./components/SearchBar";
 
@@ -28,43 +27,39 @@ export default function App() {
       if (!response.ok) {
         throw new Error(
           response.status === 404
-            ? "Nie znaleziono gracza na Faceit"
-            : `Błąd servera (${response.status})`,
+            ? "Player not found on FACEIT"
+            : `Server error (${response.status})`,
         );
       }
       const data = await response.json();
       setPlayerData(data);
     } catch (err) {
-      setError(err.message || "Nie udalo sie polaczyc z API");
+      setError(err.message || "Failed to connect to the API");
     } finally {
       setIsLoading(false);
     }
   }
 
   return (
-    <main className="min-h-screen bg-zinc-950 text-zinc-100 flex flex-col items-center">
+    <main className="min-h-screen bg-zinc-950 text-zinc-100 flex flex-col items-center pb-10">
       <header className="w-full bg-zinc-900 border-b border-zinc-800 px-6 py-4 flex items-center justify-between gap-6">
         <SearchBar
           nickname={nickname}
           onNicknameChange={setNickname}
           onSearch={buttonHandler}
           isLoading={isLoading}
-        ></SearchBar>
+        />
       </header>
 
-      {isLoading && (
-        <p className="mt-8 text-sm text-zinc-400 animate-pulse">
-          Pobieranie danych gracza z Faceit...
-        </p>
-      )}
+      <div className="w-full flex flex-col items-center px-4 sm:px-6">
+        {error && (
+          <p className="mt-6 bg-red-950/60 border border-red-800 text-red-300 px-4 py-3 rounded-lg text-sm">
+            {error}
+          </p>
+        )}
 
-      {error && (
-        <p className="mt-8 bg-red-950/60 border border-red-800 text-red-300 px-4 py-3 rounded-lg text-sm">
-          {error}
-        </p>
-      )}
-
-      {playerData && <PlayerCard playerData={playerData} />}
+        <PlayerCard playerData={playerData} isLoading={isLoading} />
+      </div>
     </main>
   );
 }
