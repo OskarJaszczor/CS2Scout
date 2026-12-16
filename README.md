@@ -8,7 +8,7 @@ Full-stack web application built with **.NET 10** and **React** that analyzes Co
 
 ### Quick Start (Live Demo)
 1. Open the [Live Demo](https://cs2scoutgg.vercel.app) *(note: the first request may take a few seconds if the Azure App Service instance is waking up from a cold start)*.
-2. Enter a valid **FACEIT CS2 nickname** in the search bar and click **Szukaj** to fetch lifetime statistics and classify the player's role.
+2. Enter a valid **FACEIT CS2 nickname** in the search bar and click **Search** to fetch lifetime statistics and classify the player's role.
 3. **Sample nicknames to try:** `qitsu`,`flnJESUS`, `KSCERATO`, `yuurih`, `YEKINDAR`, `molodoy-`
 
 ---
