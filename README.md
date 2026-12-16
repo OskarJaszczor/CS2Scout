@@ -4,7 +4,7 @@ Full-stack web application built with **.NET 10** and **React** that analyzes Co
 
 🔗 **Live Demo:** [https://cs2scoutgg.vercel.app](https://cs2scoutgg.vercel.app)
 
-<img width="1807" height="613" alt="image" src="https://github.com/user-attachments/assets/1f89ae3f-f856-43a6-a87a-09c71c1b101e" />
+<img width="1868" height="912" alt="image" src="https://github.com/user-attachments/assets/83bfc1ec-5592-429e-9a86-d26a58ce35bd" />
 
 ### Quick Start (Live Demo)
 1. Open the [Live Demo](https://cs2scoutgg.vercel.app) *(note: the first request may take a few seconds if the Azure App Service instance is waking up from a cold start)*.
