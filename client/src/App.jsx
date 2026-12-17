@@ -10,10 +10,15 @@ export default function App() {
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
-  async function buttonHandler() {
-    const cleanNick = nickname.trim();
+  async function handleSearch(overrideNick) {
+    const rawNick = typeof overrideNick === "string" ? overrideNick : nickname;
+    const cleanNick = rawNick.trim();
 
     if (!cleanNick) return;
+
+    if (typeof overrideNick === "string") {
+      setNickname(cleanNick);
+    }
 
     setError("");
     setPlayerData(null);
@@ -40,13 +45,22 @@ export default function App() {
     }
   }
 
+  function handleReset() {
+    if (isLoading) return;
+    setNickname("");
+    setPlayerData(null);
+    setError("");
+  }
+
   return (
     <main className="min-h-screen bg-zinc-950 text-zinc-100 flex flex-col items-center pb-10">
-      <header className="w-full bg-zinc-900 border-b border-zinc-800 px-6 py-4 flex items-center justify-between gap-6">
+      <header className="w-full bg-zinc-900 border-b border-zinc-800 px-4 sm:px-6 py-4">
         <SearchBar
           nickname={nickname}
+          activeNickname={playerData?.player?.nickname}
           onNicknameChange={setNickname}
-          onSearch={buttonHandler}
+          onSearch={handleSearch}
+          onReset={handleReset}
           isLoading={isLoading}
         />
       </header>

@@ -81,7 +81,7 @@ export default function PlayerCard({ playerData, isLoading = false }) {
         isLoading ? "animate-pulse opacity-80" : ""
       }`}
     >
-      {/* 1. LEFT COLUMN: Last 10 Matches */}
+      {/*LEFT COLUMN*/}
       <div className="lg:col-span-3 bg-zinc-900 border border-zinc-800 rounded-xl p-5 flex flex-col">
         <div className="flex items-center justify-between mb-4">
           <h3 className="text-xs font-semibold text-zinc-400 uppercase tracking-wider">
@@ -162,7 +162,7 @@ export default function PlayerCard({ playerData, isLoading = false }) {
         </div>
       </div>
 
-      {/* 2. MIDDLE COLUMN: Player Profile, ELO, Form & Expanded Role Card */}
+      {/* MIDDLE COLUMN */}
       <div className="lg:col-span-3 bg-zinc-900 border border-zinc-800 rounded-xl p-6 flex flex-col gap-4">
         {/* Avatar + Nickname */}
         <div className="flex flex-col items-center text-center">
@@ -208,7 +208,7 @@ export default function PlayerCard({ playerData, isLoading = false }) {
           </h2>
         </div>
 
-        {/* ELO & Level */}
+        {/* ELO and Level */}
         <div className="grid grid-cols-2 gap-3">
           <div className="bg-zinc-950 border border-zinc-800 rounded-lg p-3">
             <p className="text-xs text-zinc-400 uppercase">ELO</p>
@@ -232,7 +232,7 @@ export default function PlayerCard({ playerData, isLoading = false }) {
           </div>
         </div>
 
-        {/* Recent Form (full-width 5-slot grid) */}
+        {/* Recent Form */}
         <div className="bg-zinc-950 border border-zinc-800 rounded-lg p-3">
           <div className="flex items-center justify-between">
             <p className="text-xs text-zinc-400 uppercase">Recent Form</p>
@@ -271,7 +271,7 @@ export default function PlayerCard({ playerData, isLoading = false }) {
           </div>
         </div>
 
-        {/* Assigned Role (fills remaining space cleanly) */}
+        {/* Assigned Role */}
         <div
           className={`flex-1 bg-zinc-950 border rounded-lg p-4 flex flex-col justify-between gap-4 ${
             role ? "border-orange-500/40" : "border-zinc-800"
@@ -319,7 +319,7 @@ export default function PlayerCard({ playerData, isLoading = false }) {
         </div>
       </div>
 
-      {/* 3. RIGHT COLUMN: 3x3 Stats Grid */}
+      {/* 3. RIGHT COLUMN */}
       <div className="lg:col-span-6 grid grid-cols-2 sm:grid-cols-3 gap-4">
         {statTiles.map((tile) => (
           <div
